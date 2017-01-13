@@ -12,11 +12,17 @@ For this project I am using the Shuttle Radar Topography Mission (SRTM) data. Do
 
 This at least proves that I can get some sort of elevation data from SRTM but now I want to cut out a 500 meter square from the data. The SRTM data that I gathered was split up by geocell (1 degree by 1 degree) and is larger than what I want to use in Unity. If a coordinate is passed in then I just want to buffer by a 250 meter radius around that point and create a basic bounding box.
 
-**Travel 250 meters directly north from a coordinate**
+**Travel 250 meters directly north, south, east and west from a coordinate**
 
 `geod +ellps=WGS84 +units=m -f "%.8f"`
 
 `37.12345678 77.12345678 0d0'0.0 250`
+
+`37.12345678 77.12345678 180d0'0.0 250`
+
+`37.12345678 77.12345678 90d0'0.0 250`
+
+`37.12345678 77.12345678 -90d0'0.0 250`
 
 **Clip a raster by a bounding box**
 
